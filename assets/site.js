@@ -1,5 +1,18 @@
-const stackZone=document.querySelector('.stack-zone');
-const stackTrigger=document.querySelector('.stack-trigger');
-if(stackZone&&stackTrigger){stackTrigger.addEventListener('click',()=>stackZone.classList.toggle('revealed'));}
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const menu = document.querySelector("header details");
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu?.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll(".landing .card").forEach(item => observer.observe(item));
+}
