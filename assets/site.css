@@ -167,6 +167,7 @@ html{scroll-behavior:smooth}header{position:relative;z-index:2}.hero .wrap{posit
 }
 
 .corporate-logo { display:block; width:clamp(9.25rem,16vw,12rem); max-width:100%; height:auto; border-radius:3px; }
+header .corporate-logo { content:url('./kiesza-header-crisp.svg'); }
 
 .nav-pair .nav-handset {
   display:block;
