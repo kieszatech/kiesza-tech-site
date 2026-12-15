@@ -16,3 +16,12 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   });
   document.querySelectorAll(".landing .card").forEach(item => observer.observe(item));
 }
+
+// Standard visitor analytics on the public Kiesza site only.
+if (["kiesza.tech", "www.kiesza.tech"].includes(window.location.hostname)) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const analyticsScript = document.createElement("script");
+  analyticsScript.defer = true;
+  analyticsScript.src = "/_vercel/insights/script.js";
+  document.head.appendChild(analyticsScript);
+}
